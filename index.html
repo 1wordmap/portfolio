@@ -399,9 +399,9 @@ const DATA = {"profile": {"name": "المعلمة زهراء علي آل جوا�
     return [
       h('section', null, elementSection(el)),
       h('div', {class:'pager'}, [
-        h('button', {disabled: !prev || null, onclick: () => prev && go({page:'el', n: prev.n})}, '→ السابق'),
+        h('button', {disabled: !next || null, onclick: () => next && go({page:'el', n: next.n})}, 'التالي →'),
         h('button', {class:'home', onclick: () => go({page:'home'})}, 'الصفحة الرئيسية'),
-        h('button', {disabled: !next || null, onclick: () => next && go({page:'el', n: next.n})}, 'التالي ←')
+        h('button', {disabled: !prev || null, onclick: () => prev && go({page:'el', n: prev.n})}, '← السابق')
       ])
     ];
   }
