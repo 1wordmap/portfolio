@@ -192,11 +192,6 @@
   <div class="wrap">
     <button class="logo" id="logo" aria-label="الصفحة الرئيسية"><img src="assets/logo_gold.png" alt="Teacher. Zahra Al Jawad"></button>
     <div class="spacer"></div>
-    <div class="chips" id="chips">
-      <button class="chip on" data-term="0">الكل</button>
-      <button class="chip" data-term="1">الفصل الأول</button>
-      <button class="chip" data-term="2">الفصل الثاني</button>
-    </div>
     <button class="icon-btn" id="menuBtn">☰ العناصر</button>
   </div>
   <nav class="menu" id="menu"><div class="wrap" id="menuList"></div></nav>
@@ -291,11 +286,6 @@ const DATA = {"profile": {"name": "المعلمة زهراء علي آل جوا�
   ELS.forEach(el => menuList.append(h('button', {onclick: () => { menu.classList.remove('open'); go({page:'el', n:el.n}); }}, el.n + '. ' + el.name)));
   document.getElementById('menuBtn').onclick = () => menu.classList.toggle('open');
   document.getElementById('logo').onclick = () => go({page:'home'});
-  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-    term = +c.dataset.term;
-    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
-    render();
-  });
 
   function go(nv){ const hs = nv.page === 'el' ? '#el-' + nv.n : '#'; if (location.hash !== hs && !(hs === '#' && !location.hash)) location.hash = hs; else { view = nv; render(); window.scrollTo(0, 0); } }
   function fromHash(){ const m = location.hash.match(/^#el-(\d+)/); view = m ? {page:'el', n:+m[1]} : {page:'home'}; render(); window.scrollTo(0, 0); }
@@ -314,7 +304,7 @@ const DATA = {"profile": {"name": "المعلمة زهراء علي آل جوا�
     return h('article', {class: 'ev glass rv' + (hasImg ? '' : ' noimg')}, [
       media,
       h('div', {class:'ev-body'}, [
-        h('div', {class:'badges'}, [h('span', {class:'pill', text: termName(ev.term)}), ev.date ? h('span', {class:'pill gold', text: ev.date}) : null]),
+        ev.date ? h('div', {class:'badges'}, h('span', {class:'pill gold', text: ev.date})) : null,
         h('h3', {text: ev.title}),
         ev.report ? h('p', {class:'report', text: ev.report}) : null,
         ev.subs && ev.subs.length ? h('ul', {class:'subs'}, ev.subs.map(t => h('li', {text: t}))) : null,
@@ -350,7 +340,7 @@ const DATA = {"profile": {"name": "المعلمة زهراء علي آل جوا�
     return [
       h('section', {class:'hero', style:'margin-top:0'}, [
         h('div', {class:'mark rv'}, h('img', {src:'assets/logo_gold.png', alt:'Teacher. Zahra Al Jawad'})),
-        h('div', {class:'eyebrow rv', text:'ملف الأداء الوظيفي · ' + P.year}),
+        h('div', {class:'eyebrow rv', text:'ملف الأداء الوظيفي · العام الدراسي ' + P.year}),
         h('h1', {class:'rv', text: P.name}),
         h('p', {class:'sub rv', text: P.subtitle}),
         h('div', {class:'stats rv'}, P.stats.map(s => h('div', {class:'stat'}, [h('b', {text: s[0]}), h('span', {text: s[1]})])).concat([
